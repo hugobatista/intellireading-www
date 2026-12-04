@@ -17,6 +17,7 @@ run-name: ${{ github.ref_name }} -> deploy_to_cloudflare (
 jobs:
   deploy_to_cloudflare:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       deployments: write

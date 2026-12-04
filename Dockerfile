@@ -1,13 +1,14 @@
 # Use the official Nginx image as the base image
-FROM nginx:mainline
+FROM nginx:alpine
 
 # Links Docker image with repository
 LABEL org.opencontainers.image.source=https://github.com/hugobatista/intellireading-www
 
 
-# Create a new user 'wwwuser' for running Nginx processes and ensure the user has a home directory
-# The '-r' option creates a system user, and '-m' ensures a home directory is created for the user
-RUN useradd -r -m wwwuser && \
+# Create a new user 'wwwuser' for running Nginx processes.
+# Alpine uses addgroup/adduser instead of useradd.
+RUN addgroup -S wwwuser && \
+    adduser -S -D -H -G wwwuser wwwuser && \
     # Change ownership of the Nginx web root directory to 'wwwuser' to allow file operations
     chown -R wwwuser:wwwuser /usr/share/nginx/html && \
     # Change ownership of the cache directory to 'wwwuser' so Nginx can write cache files
@@ -16,6 +17,7 @@ RUN useradd -r -m wwwuser && \
     chown -R wwwuser:wwwuser /var/log/nginx/ && \
     # Create an empty file for Nginx's PID and change its ownership to 'wwwuser'
     # This is necessary because Nginx, by default, tries to write its PID to /var/run/nginx.pid
+    mkdir -p /var/run && \
     touch /var/run/nginx.pid && \
     chown -R wwwuser:wwwuser /var/run/nginx.pid
 
@@ -34,4 +36,4 @@ USER wwwuser
 # and expects a successful HTTP response. The health check is configured with 
 # specific intervals, timeouts, start periods, and retry limits.
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-CMD curl --fail "http://localhost:8080/" || exit 1
+CMD wget -q -O /dev/null "http://127.0.0.1:8080/" || exit 1

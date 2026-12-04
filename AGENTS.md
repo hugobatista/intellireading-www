@@ -46,8 +46,6 @@ Releases are triggered by GitHub Releases (two CI workflows):
 
 Manual `workflow_dispatch` is also available for both.
 
-Linting: `lint-super-linter.yml` (manual trigger only).
-
 ## Pages
 
 - `/` — main landing page with epub upload form, features, FAQ

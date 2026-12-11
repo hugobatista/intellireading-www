@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      id-token: write
       contents: write
     steps:
 
@@ -36,31 +35,38 @@ jobs:
 
     # validates that the version is a valid semver
     - name: Validate version
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
       run: |
-        version="${{ steps.version.outputs.version }}"
+        version="$VERSION"
         if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
           echo "Invalid version: $version"
           exit 1
         fi
 
     - name: Check release tag does not already exist
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
       run: |
-        tag="v${{ steps.version.outputs.version }}"
+        tag="v$VERSION"
         if git ls-remote --tags origin "refs/tags/$tag" | grep -q .; then
           echo "Tag $tag already exists on origin. Has this version already been released?"
           exit 1
         fi
 
     - name: Create release branch
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
       run: |
-        git checkout -b "release/v${{ steps.version.outputs.version }}"
-        git push origin "release/v${{ steps.version.outputs.version }}"
+        git checkout -b "release/v$VERSION"
+        git push origin "release/v$VERSION"
 
     - name: Create DRAFT release through GitHub CLI
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        VERSION: ${{ steps.version.outputs.version }}
       run: |
-        gh release create "v${{ steps.version.outputs.version }}" \
-          --title "v${{ steps.version.outputs.version }}" \
+        gh release create "v$VERSION" \
+          --title "v$VERSION" \
           --generate-notes \
           --draft

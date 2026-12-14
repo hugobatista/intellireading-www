@@ -18,8 +18,9 @@ Vite + Vue 3 SPA served by Nginx. Built with `vite build`, deployed from `dist/`
 
 Managed through Vite environment variables (`.env.*` files):
 
-- `VITE_METAGUIDE_EPUB_URL` — backend endpoint for epub conversion
 - `VITE_PYODIDE_CDN_URL` — CDN URL for Pyodide (offline WASM conversion)
+- `VITE_SERVER_FALLBACK_ENABLED` — legacy API server fallback toggle (disabled by default)
+- `VITE_METAGUIDE_EPUB_URL` — backend endpoint, only used when `VITE_SERVER_FALLBACK_ENABLED=true`
 
 See `.env.example` for local defaults, `.env.production` for production.
 
@@ -58,5 +59,5 @@ Both use Vue Router with `<RouterLink>` for navigation.
 - Dark mode uses `data-theme="dark"` on `<html>`, respects `prefers-color-scheme`
 - Version displayed in footer as `v{version}`, sourced from `package.json` at build time
 - SPA with client-side routing (`createWebHistory`); Nginx `try_files` fallback to `index.html`
-- Pyodide WebAssembly for offline epub conversion fallback
+- Pyodide WebAssembly for local/offline epub conversion (legacy server fallback disabled by default)
 - Component-scoped and global CSS; no CSS-in-JS or preprocessors

@@ -79,17 +79,18 @@
           </div>
 
           <p id="file-size-info" ref="fileSizeInfo" class="file-size-info">
-            EPUB / KEPUB files only (non-DRM) • Max 10MB<br />
+            EPUB / KEPUB files only (non-DRM)<br />
             By using this service, you agree to our <RouterLink to="/terms" class="terms-link">Terms of Service</RouterLink>
           </p>
 
           <div
+            v-if="serverFallbackEnabled"
             class="cf-turnstile turnstile-container"
             ref="turnstileContainer"
             data-sitekey="0x4AAAAAAAEJQqP9fb7z_uOf"
           ></div>
 
-          <div id="legacy-warning" ref="legacyWarning" class="legacy-warning">
+          <div v-if="serverFallbackEnabled" id="legacy-warning" ref="legacyWarning" class="legacy-warning">
             ⚠️ Your browser does not support local processing. We will fall back to server-based conversion, which
             is a legacy feature that will be deprecated during <strong>2026</strong>. For the best experience and
             offline support, please update to a modern browser that supports WebAssembly.
@@ -234,7 +235,7 @@
             <div class="feature-icon">🔒</div>
             <h3 class="feature-title">Private by Default</h3>
             <p class="feature-description">
-              Files are processed locally in your browser when possible. Your books never touch our servers.
+              Files are processed locally in your browser. Your books never leave your device.
             </p>
           </div>
 
@@ -438,6 +439,7 @@ const {
   handleDragEnter,
   handleDragLeave,
   updateButtonState,
+  serverFallbackEnabled,
 } = usePyodideUpload({
   fileInput,
   fileInfo,

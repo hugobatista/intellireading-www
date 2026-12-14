@@ -4,8 +4,8 @@
 [![Deploy to ghcr.io](https://go.hugobatista.com/gh/intellireading-www/actions/workflows/build-and-publish-to-ghcr.yml/badge.svg)](https://go.hugobatista.com/gh/intellireading-www/actions/workflows/build-and-publish-to-ghcr.yml)
 
 This repo holds the Vite + Vue website for [Intellireading.com](https://intellireading.com).
-It is a Vite-built SPA that invokes the [Intellireading Backend API](https://go.hugobatista.com/gh/intellireading-api_server) allowing users to convert Epub files to a metaguided format. 
-Update at 2026-04: The website also supports offline conversion of Epub files using WebAssembly, so it can be used without an internet connection.
+It is a Vite-built SPA that converts Epub files to a metaguided format locally in the browser using WebAssembly, so it can be used without sending files to a server or without an internet connection.
+The legacy fallback to the [Intellireading Backend API](https://go.hugobatista.com/gh/intellireading-api_server) is disabled by default via `VITE_SERVER_FALLBACK_ENABLED`.
 
 Example of a text converted to a metaguided text:
 ![Intellireading.com](https://go.hugobatista.com/ghraw/intellireading-www/main/public/img/sample.png) 
@@ -15,7 +15,7 @@ This website is part of the [Intellireading](https://intellireading.com/) projec
 
 ## [Other Intellireading Code Repositories](https://go.hugobatista.com/ghstars/lists/intellireading)
 - [Intellireading website](https://go.hugobatista.com/gh/intellireading-www), which allows anyone to convert an Epub to the metaguided version.
-- [API Server](https://go.hugobatista.com/gh/intellireading-api_server), that support the Intellireading website.
+- [API Server](https://go.hugobatista.com/gh/intellireading-api_server), legacy backend for the Intellireading website (discontinued; fallback disabled by default).
 - [CLI Tool](https://go.hugobatista.com/gh/intellireading-cli). A standalone tool and library that can be used to metaguide epub files.
 - [Calibre Plugins](https://go.hugobatista.com/gh/intellireading-calibre-plugins). A set of plugins that can be used to metaguide epub files using Calibre.
 
@@ -35,15 +35,19 @@ docker compose up --build
 
 ### Environment variables
 
-Vite uses `.env` files for API URLs:
+Vite uses `.env` files for configuration:
 
 - `.env.example` for local defaults
 - `.env.production` for production builds (checked in)
 
 Required variables:
 
-- `VITE_METAGUIDE_EPUB_URL`
-- `VITE_PYODIDE_CDN_URL`
+- `VITE_PYODIDE_CDN_URL` — CDN URL for Pyodide (local processing)
+
+Optional legacy variables (server fallback disabled by default):
+
+- `VITE_SERVER_FALLBACK_ENABLED` — set to `true` to re-enable the legacy server fallback
+- `VITE_METAGUIDE_EPUB_URL` — backend endpoint, only used when `VITE_SERVER_FALLBACK_ENABLED=true`
 
 ## Deployment
 

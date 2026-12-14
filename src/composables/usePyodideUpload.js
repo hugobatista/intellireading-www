@@ -22,6 +22,8 @@ export function usePyodideUpload({
 
   const metaguideEpubUrl = import.meta.env.VITE_METAGUIDE_EPUB_URL
   const pyodideCdnUrl = import.meta.env.VITE_PYODIDE_CDN_URL
+  const serverFallbackEnabled =
+    import.meta.env.VITE_SERVER_FALLBACK_ENABLED === 'true' && Boolean(metaguideEpubUrl)
 
 
   function getSafariVersion() {
@@ -77,6 +79,7 @@ export function usePyodideUpload({
   }
 
   function enableLegacyMode() {
+    if (!serverFallbackEnabled) return
     const turnstileWidget = turnstileContainer?.value || document.querySelector('.cf-turnstile')
     if (turnstileWidget) {
       turnstileWidget.style.display = 'flex'
@@ -129,11 +132,17 @@ export function usePyodideUpload({
       case 'error':
         status = 'error'
         if (getSafariVersion()) {
-          updateUI('Local processing unavailable in this browser. Using server conversion.', 0)
+          updateUI(
+            serverFallbackEnabled
+              ? 'Local processing unavailable in this browser. Using server conversion.'
+              : 'Local processing is not supported in this browser. Please update to a modern browser.',
+            0,
+          )
         } else {
           updateUI(`Local processing unavailable: ${msg.message}`, 0)
         }
         enableLegacyMode()
+        notifyStatusChange()
         if (processingReject) {
           processingReject(new Error(msg.message))
           processingResolve = null
@@ -148,8 +157,14 @@ export function usePyodideUpload({
   function onWorkerError(error) {
     console.error('Intellireading: Worker error', error)
     status = 'error'
-    updateUI('Worker error, falling back to server.', 0)
+    updateUI(
+      serverFallbackEnabled
+        ? 'Worker error, falling back to server.'
+        : 'Local processing unavailable: worker error.',
+      0,
+    )
     enableLegacyMode()
+    notifyStatusChange()
     if (processingReject) {
       processingReject(new Error('Worker error'))
       processingResolve = null
@@ -181,7 +196,12 @@ export function usePyodideUpload({
     } catch (error) {
       console.warn('Intellireading: Failed to create worker.', error)
       status = 'unsupported'
-      enableLegacyMode()
+      if (serverFallbackEnabled) {
+        enableLegacyMode()
+      } else {
+        updateUI('Local processing is unavailable in this browser.', 0)
+        notifyStatusChange()
+      }
       return false
     }
   }
@@ -272,7 +292,8 @@ export function usePyodideUpload({
     const hasFile = fileInput.value.files.length > 0
     const isOfflineReady = status === 'ready'
     const isOfflineUnavailable = status === 'error' || status === 'unsupported'
-    submitDisabled.value = !(hasFile && (isOfflineReady || isOfflineUnavailable))
+    const canUseFallback = serverFallbackEnabled && isOfflineUnavailable
+    submitDisabled.value = !(hasFile && (isOfflineReady || canUseFallback))
   }
 
   function showDonateAfterProcessing() {
@@ -317,7 +338,7 @@ export function usePyodideUpload({
     if (progressFill.value) progressFill.value.style.width = '0%'
     clearError()
 
-    if (window.turnstile) {
+    if (serverFallbackEnabled && window.turnstile) {
       try {
         window.turnstile.reset()
       } catch (error) {
@@ -329,6 +350,8 @@ export function usePyodideUpload({
   }
 
   function doLegacySubmit(file) {
+    if (!serverFallbackEnabled) return
+
     if (!metaguideEpubUrl) {
       showError('Server endpoint is not configured. Please try again later.')
       submitDisabled.value = false
@@ -411,17 +434,34 @@ export function usePyodideUpload({
           showDonateAfterProcessing()
         })
         .catch((error) => {
-          console.warn('Intellireading: Local processing failed, using server fallback.', error)
-          showLegacyWarning()
           if (progressBar.value) progressBar.value.style.display = 'none'
           if (progressFill.value) progressFill.value.style.width = '0%'
-          doLegacySubmit(file)
+
+          if (serverFallbackEnabled) {
+            console.warn('Intellireading: Local processing failed, using server fallback.', error)
+            showLegacyWarning()
+            doLegacySubmit(file)
+          } else {
+            console.warn('Intellireading: Local processing failed.', error)
+            showError(`There was an error processing your file: ${error.message}`)
+            updateButtonState()
+          }
         })
       return
     }
 
-    showLegacyWarning()
-    doLegacySubmit(file)
+    if (serverFallbackEnabled) {
+      showLegacyWarning()
+      doLegacySubmit(file)
+      return
+    }
+
+    showError(
+      status === 'unsupported'
+        ? 'Local processing is not supported in this browser. Please update to a modern browser.'
+        : 'Local processing is not ready yet. Please wait and try again.',
+    )
+    updateButtonState()
   }
 
   function handleFileSelected(event) {
@@ -513,15 +553,29 @@ export function usePyodideUpload({
       ensureInitialized()
     } else {
       if (localCapableMessage.value) localCapableMessage.value.style.display = 'none'
-      if (fileSizeInfo.value) {
-        fileSizeInfo.value.innerHTML =
-          'Supported formats: EPUB / KEPUB (non-DRM) • Max size: 10MB<br>By using the service, you agree to our <a href="/terms" style="color: var(--primary-600);">Terms of Service</a>'
-      }
-      enableLegacyMode()
       status = 'unsupported'
+      if (serverFallbackEnabled) {
+        enableLegacyMode()
+      } else {
+        updateUI(
+          'Local processing is not supported in this browser. Please update to a modern browser.',
+          0,
+        )
+      }
       setTimeout(() => {
         notifyStatusChange()
       }, 100)
+    }
+  }
+
+  function renderTurnstile(container) {
+    if (!serverFallbackEnabled || !window.turnstile || !container) return
+    if (container.querySelector('iframe')) return
+
+    try {
+      window.turnstile.render(container)
+    } catch (error) {
+      console.warn('Intellireading: Turnstile render failed', error)
     }
   }
 
@@ -532,17 +586,6 @@ export function usePyodideUpload({
         renderTurnstile(widget)
       }
     })
-  }
-
-  function renderTurnstile(container) {
-    if (!window.turnstile || !container) return
-    if (container.querySelector('iframe')) return
-
-    try {
-      window.turnstile.render(container)
-    } catch (error) {
-      console.warn('Intellireading: Turnstile render failed', error)
-    }
   }
 
   const statusListener = () => updateButtonState()
@@ -563,5 +606,6 @@ export function usePyodideUpload({
     handleDragLeave,
     handleSubmit,
     updateButtonState,
+    serverFallbackEnabled,
   }
 }

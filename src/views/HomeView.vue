@@ -1,410 +1,296 @@
 <template>
   <div>
     <section class="hero">
-      <div class="container">
-        <div class="hero-content fade-in-up">
-          <h1>Read Faster with Visual Guides</h1>
-          <p class="hero-subtitle">
-            Transform your ebooks with Metaguiding — a free tool that bolds the first half of each word to reduce eye movement and improve reading focus.
+      <div class="container hero-grid">
+        <div class="hero-intro">
+          <p class="eyebrow-pill">Free &amp; open source · Private by design</p>
+          <h1>Read faster with visual reading guides</h1>
+          <p class="hero-sub">
+            Turn any non-DRM EPUB into a metaguided edition. Bold word anchors help your eyes glide across the
+            page — with less re-reading and more focus.
           </p>
+        </div>
 
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-number">30%</span>
-              <span class="stat-label">Faster Reading</span>
+        <div class="hero-points">
+          <ul>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              Reduce eye regression and re-reading
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              Helpful for readers with dyslexia or ADHD
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              Works with Kindle, Kobo, Apple Books and more
+            </li>
+          </ul>
+          <a href="#demo" class="text-link">See the difference ↓</a>
+        </div>
+
+        <EpubConverter />
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">See the difference</p>
+          <h2 id="demo-title">A visual guide on every line</h2>
+          <p class="section-sub">
+            Metaguiding bolds the first part of each word, giving your eyes natural anchors to follow.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <div class="demo-toolbar">
+              <span class="demo-label">{{ demoMode === 'normal' ? 'Normal' : 'Metaguided' }}</span>
+              <div class="segmented" role="group" aria-label="Text style">
+                <button
+                  type="button"
+                  class="seg-btn"
+                  :class="{ active: demoMode === 'normal' }"
+                  :aria-pressed="demoMode === 'normal'"
+                  @click="demoMode = 'normal'"
+                >
+                  Normal
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn"
+                  :class="{ active: demoMode === 'guided' }"
+                  :aria-pressed="demoMode === 'guided'"
+                  @click="demoMode = 'guided'"
+                >
+                  Metaguided
+                </button>
+              </div>
             </div>
-            <div class="stat">
-              <span class="stat-number">Free</span>
-              <span class="stat-label">No limits</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">Private</span>
-              <span class="stat-label">Local processing</span>
-            </div>
+
+            <p v-if="demoMode === 'normal'" class="demo-text">
+              The art of speed reading has fascinated researchers for decades. Traditional reading methods often
+              result in regression, where readers unconsciously move their eyes backward to reread words.
+            </p>
+
+            <p v-else class="demo-text">
+              <span class="mg"><b>Th</b>e</span> <span class="mg"><b>ar</b>t</span> <span class="mg"><b>o</b>f</span>
+              <span class="mg"><b>spe</b>ed</span> <span class="mg"><b>read</b>ing</span> <span class="mg"><b>ha</b>s</span>
+              <span class="mg"><b>fasc</b>inated</span> <span class="mg"><b>resea</b>rchers</span> <span class="mg"><b>fo</b>r</span>
+              <span class="mg"><b>dec</b>ades</span>. <span class="mg"><b>Trad</b>itional</span>
+              <span class="mg"><b>read</b>ing</span> <span class="mg"><b>meth</b>ods</span> <span class="mg"><b>oft</b>en</span>
+              <span class="mg"><b>res</b>ult</span> <span class="mg"><b>i</b>n</span> <span class="mg"><b>regr</b>ession</span>,
+              <span class="mg"><b>whe</b>re</span> <span class="mg"><b>read</b>ers</span> <span class="mg"><b>uncons</b>ciously</span>
+              <span class="mg"><b>mo</b>ve</span> <span class="mg"><b>the</b>ir</span> <span class="mg"><b>ey</b>es</span>
+              <span class="mg"><b>back</b>ward</span> <span class="mg"><b>to</b></span> <span class="mg"><b>re</b>read</span>
+              <span class="mg"><b>wor</b>ds</span>.
+            </p>
+
+            <p class="demo-foot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+              Bold anchors reduce eye regression and help maintain focus while reading.
+            </p>
           </div>
 
-          <div class="hero-cta-group">
-            <a href="#upload" class="cta-hero-button">Upload Your EPUB</a>
-            <p class="hero-cta-text">Or scroll to see how it works</p>
-          </div>
+          <figure class="demo-figure">
+            <img
+              src="/img/ereader800.jpeg"
+              width="800"
+              height="407"
+              alt="E-reader displaying metaguided text"
+              loading="lazy"
+            />
+            <figcaption>Works on the e-reader you already own.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="upload" class="upload-section">
-      <div class="upload-container">
-        <h2 class="upload-title">Transform Your Ebook</h2>
-        <p class="upload-subtitle">
-          Upload an EPUB file and get a version with visual reading guides
-        </p>
+    <section class="section why-section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why Intellireading</p>
+          <h2 id="why-title">Built for focused, comfortable reading</h2>
+          <p class="section-sub">One simple tool, no account, no uploads, no limits.</p>
+        </div>
 
-        <form
-          id="upload-form"
-          action=""
-          method="POST"
-          class="upload-form"
-          enctype="multipart/form-data"
-          @submit="handleSubmit"
-          @dragenter.prevent="handleDragEnter"
-          @dragover.prevent="handleDragEnter"
-          @dragleave.prevent="handleDragLeave"
-          @drop.prevent="handleDrop"
-        >
-          <div class="upload-icon">📚</div>
-          <p class="upload-text-hint">Drag &amp; drop your epub file here or</p>
-          <label for="file-input" class="upload-label">Choose File</label>
-          <input
-            id="file-input"
-            ref="fileInput"
-            type="file"
-            name="file"
-            class="file-input"
-            accept=".epub,.kepub"
-            required
-            @change="handleFileChange"
-          />
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3>Private by design</h3>
+            <p>Everything runs in your browser. Your books never leave your device.</p>
+          </article>
 
-          <div id="file-info" ref="fileInfo" class="file-info"></div>
-          <div id="local-status" ref="localStatus" class="status-panel"></div>
-          <div id="progress-bar" ref="progressBar" class="progress-bar">
-            <div id="progress-fill" ref="progressFill" class="progress-fill"></div>
-          </div>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </span>
+            <h3>Free &amp; open source</h3>
+            <p>Unlimited conversions with no account, no subscription and no catch.</p>
+          </article>
 
-          <div
-            id="local-capable-message"
-            ref="localCapableMessage"
-            class="local-capable-message"
-          >
-            ✓ Your file will be processed in your browser — nothing is uploaded to our servers.
-          </div>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+              </svg>
+            </span>
+            <h3>Made for focus</h3>
+            <p>Helpful for readers with dyslexia or ADHD, or anyone who wants to stay on track.</p>
+          </article>
 
-          <p id="file-size-info" ref="fileSizeInfo" class="file-size-info">
-            EPUB / KEPUB files only (non-DRM)<br />
-            By using this service, you agree to our <RouterLink to="/terms" class="terms-link">Terms of Service</RouterLink>
-          </p>
-
-          <div
-            v-if="serverFallbackEnabled"
-            class="cf-turnstile turnstile-container"
-            ref="turnstileContainer"
-            data-sitekey="0x4AAAAAAAEJQqP9fb7z_uOf"
-          ></div>
-
-          <div v-if="serverFallbackEnabled" id="legacy-warning" ref="legacyWarning" class="legacy-warning">
-            ⚠️ Your browser does not support local processing. We will fall back to server-based conversion, which
-            is a legacy feature that will be deprecated during <strong>2026</strong>. For the best experience and
-            offline support, please update to a modern browser that supports WebAssembly.
-          </div>
-
-          <button type="submit" class="btn-primary upload-submit" :disabled="submitDisabled">
-            Process My Book
-          </button>
-          <div id="error" ref="errorDiv"></div>
-        </form>
-
-          <div ref="uploadDonateRef" class="upload-donate">
-            <p>
-              ❤️ Intellireading is free and open source.
-              <a href="https://go.hugobatista.com/donate-intellireading" target="_blank" rel="noopener noreferrer">Support our mission</a>
-              to keep reading tools accessible to everyone.
-            </p>
-          </div>
-
-          <div ref="donateAfterRef" class="donate-after-processing" style="display: none">
-            <div class="donate-after-content">
-              <p>📖 Your metaguided ebook is ready!</p>
-              <p>If you found this useful, please <a href="https://go.hugobatista.com/donate-intellireading" target="_blank" rel="noopener noreferrer" class="donate-link">make a donation</a> to help us keep Intellireading free for everyone. ❤️</p>
-            </div>
-          </div>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M8 21h8M12 18v3"></path>
+              </svg>
+            </span>
+            <h3>Works everywhere</h3>
+            <p>Standard EPUB output works on Kindle, Kobo, Apple Books and other readers.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="demo" class="demo-section">
+    <section class="section calibre-section" id="calibre" aria-labelledby="calibre-title">
       <div class="container">
-        <h2 class="section-title">See the Difference</h2>
-        <p class="section-subtitle">
-          Bolded word halves act as visual anchors, reducing the need to reread words
-        </p>
-
-        <div class="demo-container">
+        <div class="calibre-panel">
           <div>
-            <div class="demo-text">
-              <h4>Normal Text</h4>
-              <div class="demo-normal">
-                The art of speed reading has fascinated researchers for decades.
-                Traditional reading methods often result in regression, where readers
-                unconsciously move their eyes backward to reread words.
-              </div>
-            </div>
-
-            <div class="demo-text">
-              <h4>With Visual Guides</h4>
-              <div class="demo-metaguided">
-                <span class="metaguided-word"><span class="word-bold">Th</span>e</span>
-                <span class="metaguided-word"><span class="word-bold">ar</span>t</span>
-                <span class="metaguided-word"><span class="word-bold">o</span>f</span>
-                <span class="metaguided-word"><span class="word-bold">spe</span>ed</span>
-                <span class="metaguided-word"><span class="word-bold">read</span>ing</span>
-                <span class="metaguided-word"><span class="word-bold">ha</span>s</span>
-                <span class="metaguided-word"><span class="word-bold">fasc</span>inated</span>
-                <span class="metaguided-word"><span class="word-bold">resea</span>rchers</span>
-                <span class="metaguided-word"><span class="word-bold">fo</span>r</span>
-                <span class="metaguided-word"><span class="word-bold">dec</span>ades</span>.
-                <span class="metaguided-word"><span class="word-bold">Trad</span>itional</span>
-                <span class="metaguided-word"><span class="word-bold">read</span>ing</span>
-                <span class="metaguided-word"><span class="word-bold">meth</span>ods</span>
-                <span class="metaguided-word"><span class="word-bold">oft</span>en</span>
-                <span class="metaguided-word"><span class="word-bold">res</span>ult</span>
-                <span class="metaguided-word"><span class="word-bold">i</span>n</span>
-                <span class="metaguided-word"><span class="word-bold">regr</span>ession</span>,
-                <span class="metaguided-word"><span class="word-bold">whe</span>re</span>
-                <span class="metaguided-word"><span class="word-bold">read</span>ers</span>
-                <span class="metaguided-word"><span class="word-bold">uncons</span>ciously</span>
-                <span class="metaguided-word"><span class="word-bold">mo</span>ve</span>
-                <span class="metaguided-word"><span class="word-bold">the</span>ir</span>
-                <span class="metaguided-word"><span class="word-bold">ey</span>es</span>
-                <span class="metaguided-word"><span class="word-bold">back</span>ward</span>
-                <span class="metaguided-word"><span class="word-bold">to</span></span>
-                <span class="metaguided-word"><span class="word-bold">re</span>read</span>
-                <span class="metaguided-word"><span class="word-bold">wor</span>ds</span>.
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-image">
-            <img src="/img/ereader1.jpeg" alt="E-reader displaying metaguided text" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="how-it-works" class="how-it-works">
-      <div class="container">
-        <h2 class="section-title">How It Works</h2>
-
-        <div class="steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <h3 class="step-title">Upload</h3>
-            <p class="step-description">
-              Select any non-DRM EPUB file from your device.
+            <p class="eyebrow">Calibre users</p>
+            <h2 id="calibre-title">Metaguide books straight from your library</h2>
+            <p class="section-sub">
+              Free plugins that add visual guides automatically when you manage your library or send books to
+              Kobo.
             </p>
           </div>
 
-          <div class="step">
-            <div class="step-number">2</div>
-            <h3 class="step-title">Process</h3>
-            <p class="step-description">
-              We apply visual guides by bolding the first portion of each word.
-            </p>
-          </div>
-
-          <div class="step">
-            <div class="step-number">3</div>
-            <h3 class="step-title">Download</h3>
-            <p class="step-description">
-              Get your enhanced EPUB. Works on Kindle, Kobo, and any e-reader.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="features">
-      <div class="container">
-        <h2 class="section-title">Why Use Intellireading?</h2>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🎯</div>
-            <h3 class="feature-title">Better Focus</h3>
-            <p class="feature-description">
-              Visual anchors help maintain attention, especially helpful for readers with ADHD or dyslexia.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3 class="feature-title">Read Faster</h3>
-            <p class="feature-description">
-              By reducing eye regression and guiding your gaze, many readers see noticeable speed improvements.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">🔒</div>
-            <h3 class="feature-title">Private by Default</h3>
-            <p class="feature-description">
-              Files are processed locally in your browser. Your books never leave your device.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">📱</div>
-            <h3 class="feature-title">Universal Support</h3>
-            <p class="feature-description">
-              Works on any device that reads EPUB: Kindle, Kobo, Apple Books, and more.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">🆓</div>
-            <h3 class="feature-title">Completely Free</h3>
-            <p class="feature-description">
-              No subscriptions, no limits, no catch. Transform as many books as you want.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon">🔌</div>
-            <h3 class="feature-title">Calibre Integration</h3>
-            <p class="feature-description">
-              Optional plugins for automatic processing when managing your library or sending to Kobo devices.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="faq-section">
-      <div class="container">
-        <h2 class="section-title">Frequently Asked Questions About Speed Reading, Dyslexia & ADHD Reading Tools</h2>
-        <p class="section-subtitle">
-          Everything you need to know about Intellireading, Metaguiding, and how it helps with dyslexia, ADHD, and faster reading
-        </p>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3 class="faq-question">Does Intellireading help with dyslexia?</h3>
-            <p class="faq-answer">
-              Yes. Intellireading's Metaguiding technology creates visual anchors that help guide your eyes and improve focus, which can significantly assist people with dyslexia. By reducing eye regression and providing structured visual guides, readers with dyslexia can read with less effort and improved comprehension. The bolded word halves provide natural waypoints that reduce the tendency to skip lines or lose your place.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-question">Is Intellireading good for ADHD readers?</h3>
-            <p class="faq-answer">
-              Absolutely. Metaguiding provides continuous visual guides that keep your attention engaged with every word. For readers with ADHD who struggle with sustained focus, the bolded word segments create a rhythmic reading flow that helps prevent attention drift. Many ADHD users report this technology is genuinely transformative for staying engaged during reading sessions, whether for work, study, or leisure.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-question">How do visual reading guides help with faster reading?</h3>
-            <p class="faq-answer">
-              Visual reading guides work by bolding the first portion of each word, creating natural anchors that guide your eyes across the text. This reduces the time your brain spends processing each word and minimizes regression, allowing for smoother and faster reading. The technique is similar to how guide dogs assist visually impaired people — the bolded segments act as a guide for your eyes, reducing cognitive load and enabling higher reading speeds while maintaining full comprehension.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-question">Does Intellireading work on Kindle and Kobo?</h3>
-            <p class="faq-answer">
-              Yes. Intellireading works with any device that supports epub format. The enhanced epub files can be transferred to Kindle, Kobo, Apple Books, and other e-readers. We also offer dedicated Calibre plugins for Kobo users that automatically apply metaguiding when transferring books, making the process seamless. Kindle users can easily transfer the processed epub files using Calibre or Amazon's Send to Kindle service.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-question">Is Intellireading free?</h3>
-            <p class="faq-answer">
-              Yes. Intellireading is completely free with no subscriptions, no hidden fees, and no limits. You can transform unlimited epub files at no cost. We're committed to keeping accessibility tools for dyslexia, ADHD, and speed reading available to everyone who needs them.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3 class="faq-question">Will the metaguided text work on my e-reader?</h3>
-            <p class="faq-answer">
-              Yes. The metaguiding is applied directly into the epub file's content, so it renders on any device or app that supports standard epub format. This includes Kindle (via Send to Kindle or Calibre), Kobo, Apple Books, Google Play Books, and dedicated e-reader apps. The enhanced text displays the bolded word halves natively on your reading device.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="calibre-plugins">
-      <div class="container">
-        <h2 class="section-title">Calibre Plugins</h2>
-        <p class="section-subtitle">
-          Prefer to process books directly in your library? Use our free Calibre plugins.
-        </p>
-
-        <div class="plugin-card-grid">
-          <div class="plugin-card primary">
-            <div>
-              <div class="plugin-card-icon">📚</div>
-              <h3 class="plugin-card-title primary">Epub Metaguider</h3>
-              <p class="plugin-card-description">
-                Add buttons to Calibre's toolbar and context menu to generate metaguided versions from your library.
-              </p>
-            </div>
-            <div class="plugin-card-footer">
-              <a
-                href="https://go.hugobatista.com/gh/intellireading-calibre-plugins"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="plugin-cta"
-              >
-                Download from GitHub
-              </a>
-            </div>
-          </div>
-
-          <div class="plugin-card secondary">
-            <div>
-              <div class="plugin-card-icon">⚡</div>
-              <h3 class="plugin-card-title secondary">KoboTouch Driver</h3>
-              <p class="plugin-card-description">
-                Automatically metaguide books when sending them to your Kobo device. No extra steps needed.
-              </p>
-            </div>
-            <div class="plugin-card-footer">
-              <a
-                href="https://go.hugobatista.com/gh/intellireading-calibre-plugins"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="plugin-cta"
-              >
-                Download from GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <div class="container">
-        <h2 class="cta-title">Start Reading Faster Today</h2>
-        <p class="cta-subtitle">
-          Free, private, and unlimited. Transform your first book in seconds.
-        </p>
-        <div class="cta-stack">
-          <a href="#upload" class="cta-button">Upload Your EPUB</a>
-          <p class="cta-muted">
-            Or install our
+          <div class="calibre-links">
             <a
+              class="calibre-card"
               href="https://go.hugobatista.com/gh/intellireading-calibre-plugins"
               target="_blank"
               rel="noopener noreferrer"
-              class="cta-link"
             >
-              Calibre plugins
+              <span class="calibre-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+              <span>
+                <strong>Epub Metaguider</strong>
+                <small>Add metaguiding to Calibre's toolbar and context menu</small>
+              </span>
+              <span class="calibre-arrow" aria-hidden="true">→</span>
             </a>
-            for seamless integration
-          </p>
-          <div class="cta-donate">
-            <p class="cta-donate-text">
-              ❤️ Love Intellireading? Help us keep it free for everyone
-            </p>
+
             <a
+              class="calibre-card"
+              href="https://go.hugobatista.com/gh/intellireading-calibre-plugins"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="calibre-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path>
+                </svg>
+              </span>
+              <span>
+                <strong>KoboTouch Driver</strong>
+                <small>Automatically metaguide books sent to your Kobo</small>
+              </span>
+              <span class="calibre-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p class="section-sub">About Metaguiding, privacy and supported e-readers.</p>
+        </div>
+
+        <div class="faq-list">
+          <details v-for="(faq, index) in faqs" :key="faq.question" class="faq-item" :open="index === 0">
+            <summary>
+              {{ faq.question }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>{{ faq.answer }}</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section support-section" id="support" aria-labelledby="support-title">
+      <div class="container">
+        <div class="support-panel">
+          <div class="support-copy">
+            <span class="support-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+              </svg>
+            </span>
+            <div>
+              <p class="eyebrow">Keep Intellireading free</p>
+              <h2 id="support-title">Support our mission</h2>
+              <p class="support-text">
+                Intellireading is free, open source and ad-free. If it helps you read with more focus, your support
+                keeps these tools accessible to everyone.
+              </p>
+            </div>
+          </div>
+          <div class="support-action">
+            <a
+              class="btn btn-support"
               href="https://go.hugobatista.com/donate-intellireading"
               target="_blank"
               rel="noopener noreferrer"
-              class="cta-donate-button"
             >
-              <span class="cta-donate-icon">💝</span>
-              Support Our Mission
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+              </svg>
+              Support our mission
             </a>
+            <span class="support-note">One-time or recurring · Every contribution helps</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-panel">
+          <h2>Ready to read with less effort?</h2>
+          <p>Transform your first book in seconds. Free, private and unlimited.</p>
+          <RouterLink to="/#upload" class="btn btn-light">Process your EPUB</RouterLink>
+          <p class="cta-note">Free · No account · Processed locally in your browser</p>
         </div>
       </div>
     </section>
@@ -412,57 +298,103 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { usePyodideUpload } from '../composables/usePyodideUpload'
-import '../assets/home.css'
+import { useHead } from '@unhead/vue'
+import EpubConverter from '../components/EpubConverter.vue'
+import { pageHead, SITE_URL, SOCIAL_IMAGE } from '../seo'
 
-const fileInput = ref(null)
-const fileInfo = ref(null)
-const progressBar = ref(null)
-const progressFill = ref(null)
-const errorDiv = ref(null)
-const localStatus = ref(null)
-const legacyWarning = ref(null)
-const localCapableMessage = ref(null)
-const fileSizeInfo = ref(null)
-const turnstileContainer = ref(null)
-const uploadDonateRef = ref(null)
-const donateAfterRef = ref(null)
-const submitDisabled = ref(true)
+const demoMode = ref('guided')
 
-const {
-  initialize,
-  handleFileSelected,
-  handleSubmit,
-  handleDrop,
-  handleDragEnter,
-  handleDragLeave,
-  updateButtonState,
-  serverFallbackEnabled,
-} = usePyodideUpload({
-  fileInput,
-  fileInfo,
-  progressBar,
-  progressFill,
-  errorDiv,
-  localStatus,
-  legacyWarning,
-  localCapableMessage,
-  fileSizeInfo,
-  turnstileContainer,
-  uploadDonateRef,
-  donateAfterRef,
-  submitDisabled,
-})
+const faqs = [
+  {
+    question: 'What is Metaguiding?',
+    answer:
+      'Metaguiding is a visual reading technique similar to bionic reading. It bolds the first portion of each word to create visual anchors that guide your eyes along the text, reducing re-reading and helping you stay focused.',
+  },
+  {
+    question: 'Is my book uploaded anywhere?',
+    answer:
+      'No. The conversion runs locally in your browser using WebAssembly. Your EPUB is never sent to our servers and the processed file is downloaded directly to your device.',
+  },
+  {
+    question: 'Does it help with dyslexia or ADHD?',
+    answer:
+      'Many readers with dyslexia or ADHD find visual guides helpful for maintaining focus and reducing line skipping. Results vary from person to person, and Metaguiding is a reading aid rather than a medical treatment.',
+  },
+  {
+    question: 'Does it work on Kindle and Kobo?',
+    answer:
+      'Yes. The output is a standard EPUB, so it works with any device or app that reads EPUB files, including Kindle (via Send to Kindle or Calibre), Kobo, Apple Books and Google Play Books. Calibre plugins are also available for Kobo users.',
+  },
+  {
+    question: 'Is it really free?',
+    answer:
+      'Yes. Intellireading is free and open source, with no account, subscriptions or conversion limits. Donations are optional and help keep the project running.',
+  },
+  {
+    question: 'Do DRM-protected books work?',
+    answer: 'No. Intellireading only processes non-DRM EPUB and KEPUB files. DRM-protected books cannot be converted.',
+  },
+]
 
-function handleFileChange(event) {
-  handleFileSelected(event)
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Intellireading',
+      url: SITE_URL,
+      logo: SOCIAL_IMAGE,
+      description:
+        'Free EPUB processing service using Metaguiding technology to improve reading focus and speed, with support for dyslexia and ADHD.',
+      sameAs: [
+        'https://go.hugobatista.com/gh/intellireading-www',
+        'https://go.hugobatista.com/gh/intellireading-calibre-plugins',
+      ],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#software`,
+      name: 'Intellireading',
+      description:
+        'Turn any non-DRM EPUB into a metaguided edition with visual reading guides. Processed locally in your browser.',
+      url: SITE_URL,
+      image: SOCIAL_IMAGE,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web browser',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        url: SITE_URL,
+      },
+      provider: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
 }
 
-onMounted(async () => {
-  await nextTick()
-  initialize()
-  updateButtonState()
-})
+useHead(
+  pageHead({
+    title: 'Speed Reading & Visual Reading Guides for Dyslexia & ADHD | Intellireading',
+    description:
+      'Turn any non-DRM EPUB into a metaguided edition with visual reading guides. Free, private and processed in your browser. Helpful for dyslexia and ADHD.',
+    path: '/',
+    schema,
+  }),
+)
 </script>

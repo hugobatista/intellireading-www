@@ -5,15 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite-ssg build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@unhead/vue": "^3.5.5",
     "vue": "^3.5.32",
     "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
-    "vite": "^8.0.10"
+    "vite": "^8.0.10",
+    "vite-ssg": "^29.1.0"
   }
 }

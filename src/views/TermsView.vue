@@ -1,256 +1,203 @@
 <template>
-  <main class="main">
+  <div class="terms-page">
     <div class="container">
+      <p class="eyebrow">Legal</p>
       <h1 class="page-title">Terms of Service</h1>
+      <p class="page-intro">
+        These terms explain how Intellireading works and what you can expect from the service. Last updated:
+        December 2026.
+      </p>
 
-      <div class="section">
-        <h2 class="section-title">Service Description</h2>
-        <div class="section-content">
+      <div class="terms-content">
+        <section class="terms-section">
+          <h2>Service Description</h2>
           <p>
-            Our service allows users to submit epub files for processing. The processing may include various
-            reading enhancement features, as well as additional features that we may introduce in the future. We
-            are committed to enhancing the reading experience for our users and will continue to explore new
-            ways to achieve this goal.
+            Intellireading is a free tool that transforms non-DRM EPUB and KEPUB files into metaguided editions by
+            applying visual reading guides to the text. By default, processing happens locally in your browser
+            using WebAssembly, without creating an account or uploading your book to our servers.
           </p>
           <p>
-            We only process non-DRM protected epub files, so unfortunately, we can't help you read your
-            collection of illegally downloaded books. Think of us as your personal reading coach, minus the
-            whistle and sweatband.
+            We are committed to improving the reading experience and may continue to add or refine features in the
+            future.
           </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">User Responsibilities</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>User Responsibilities</h2>
           <p>
-            The user is responsible for ensuring that they have the legal right to submit the epub file to our
-            service. If you're not sure if you have the right to submit a particular book, please consult your
-            lawyer or psychic for guidance. We trust that you won't submit your ex's tell-all memoir or the
-            secret recipe for Colonel Sanders' fried chicken.
+            You are responsible for ensuring that you have the legal right to process any file you use with the
+            service. Please only submit non-DRM files and content you are allowed to use. Do not use the service
+            for unlawful, offensive or infringing material.
           </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Data Collection and Use</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Privacy and Data Processing</h2>
           <p>
-            We take data privacy seriously and do not keep any user data or use cookies. However, we may need to
-            collect some data to operate the service, such as troubleshooting and monitoring performance. Rest
-            assured, we won't use this data to spy on you or steal your identity, nor are we secretly collecting
-            your browsing history or online shopping habits (although we do recommend you splurge on a new book
-            every once in a while).
+            In the standard local-processing mode, your selected file is processed entirely in your browser. The
+            file is not uploaded to us, and we do not receive, store or have access to your book. No account is
+            required and we do not use tracking cookies.
           </p>
-        </div>
-      </div>
+          <p>
+            To run the converter, your browser downloads open-source runtime and package assets from third-party
+            content delivery networks such as jsDelivr and PyPI. A service worker may cache those assets and page
+            files locally on your device so the tool can work offline and load faster on future visits.
+          </p>
+          <p>
+            If server-based conversion is enabled and local processing is unavailable, your file may be transmitted
+            to our conversion API solely to perform the requested conversion. In that case the file is returned to
+            you after processing and is not retained for other purposes.
+          </p>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Use of Third-Party Services for Processing</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Third-Party Services and Links</h2>
           <p>
-            While processing documents, our service may need to submit parts or the entirety of the submitted
-            documents to external services. These services may include our trusted friends like machine learning
-            models, language translation services, or even some AI friends that we just met. We promise to make
-            sure they don't tell any embarrassing secrets about you!
+            The website links to third-party services such as GitHub, Calibre plugin repositories and donation
+            pages. We are not responsible for the content, security or privacy practices of those third-party
+            sites. If server-based conversion is enabled, a security verification widget may be loaded from
+            Cloudflare only when that mode is used.
           </p>
-          <p>
-            We take great care to ensure the security and privacy of any data transmitted to external services,
-            and we will only do so when necessary for the proper functioning of our service. We do not retain
-            any data submitted to external services beyond what is necessary for the processing of the
-            documents. By using our service, you acknowledge and consent to the transmission of your data to
-            external services in accordance with this clause.
-          </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Data Security</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Data Security</h2>
           <p>
-            We use reasonable measures to protect user data, but we're not quite as secure as Fort Knox. So, if
-            you have any state secrets or confidential information to protect, it's probably best to keep it
-            offline. We can't promise that our servers are protected by an impenetrable fortress guarded by
-            dragons. Please don't hack us, we bruise easily.
+            We take reasonable measures to protect the website and any server infrastructure involved in optional
+            server-based conversion. However, no service can guarantee absolute security, so please keep sensitive
+            or confidential documents offline.
           </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Limitation of Liability</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Intellectual Property</h2>
           <p>
-            We're not responsible for any damages or losses that may result from the use of our service, unless
-            of course, our service inadvertently causes you to develop an unhealthy addiction to reading. In
-            that case, we'll be happy to provide you with a list of local book clubs to help feed your habit.
+            Intellireading is open source and respects the intellectual property rights of others. You must not
+            process or distribute content that you do not have the rights to use. The project name, website design
+            and original content remain the property of their respective owners.
           </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Changes to Terms of Service</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Limitation of Liability</h2>
           <p>
-            We reserve the right to update or modify these terms of service at any time. Don't worry, we won't
-            suddenly start requiring you to read books upside down or in Pig Latin (although that would be pretty
-            impressive).
+            Intellireading is provided free of charge and on an “as is” basis, without warranties of any kind. To
+            the extent permitted by law, we are not liable for any damages or losses resulting from the use of the
+            service or from files processed with it.
           </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Governing Law and Jurisdiction</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Service Availability and Changes</h2>
           <p>
-            These terms of service shall be governed by and construed in accordance with the laws of European
-            Union, without regard to its conflicts of law provisions. Any disputes arising under or related to
-            these terms of service shall be resolved exclusively by a dance-off. In the unlikely event of a legal
-            dispute, we suggest we settle it the old-fashioned way: with a good, old-fashioned thumb war.
+            We aim to keep the service available but cannot guarantee uninterrupted access. Features, third-party
+            dependencies and these terms may be updated or changed at any time. Continued use of the service after
+            changes means you accept the updated terms.
           </p>
-          <p>
-            These terms of service are governed by and construed in accordance with the laws of the European
-            Union. Any disputes arising out of or related to these terms will be resolved in accordance with the
-            EU's legal system. We hope it never comes to that, but if it does, we'll be sure to brush up on our
-            legal jargon.
-          </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Intellectual Property</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Age Restriction</h2>
           <p>
-            We respect the intellectual property rights of others and expect our users to do the same. Please
-            don't submit content that you don't have the rights to, such as copyrighted material or someone
-            else's unpublished work.
+            The service is intended for users who are at least 13 years old. If you are under 13, please ask a
+            parent or legal guardian to use the service on your behalf.
           </p>
-          <p>We won't hesitate to turn into literary superheroes to protect the rights of authors everywhere.</p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">Service Interruptions</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Governing Law</h2>
           <p>
-            We strive to keep our service up and running at all times, but sometimes even the most well-behaved
-            servers need a break. We'll do our best to notify you of any scheduled maintenance or service
-            interruptions, but we can't promise that we'll always be available.
+            These terms are governed by and construed in accordance with the laws of the European Union, without
+            regard to conflict-of-law provisions. Any disputes will be subject to the competent courts of the
+            European Union.
           </p>
-          <p>
-            In the event of an unexpected outage, we suggest taking a break from the internet and diving into a
-            good book instead. It's a win-win for your eyes and your imagination.
-          </p>
-        </div>
-      </div>
+        </section>
 
-      <div class="section">
-        <h2 class="section-title">User Conduct</h2>
-        <div class="section-content">
+        <section class="terms-section">
+          <h2>Contact</h2>
           <p>
-            We expect all users to behave appropriately and respectfully while using our service. This includes
-            refraining from submitting content that is defamatory, discriminatory, or otherwise offensive. We
-            believe in the power of diverse voices and perspectives, but let's keep it civil, folks.
+            If you have any questions about these terms or the service, contact us at
+            <strong>intellireading at hugobatista.com</strong>.
           </p>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 class="section-title">Termination</h2>
-        <div class="section-content">
-          <p>
-            We reserve the right to terminate a user's access to our service at any time, for any reason. This
-            could include violation of these terms of service, inappropriate conduct, or just a general feeling
-            of being too cool for school. Don't worry, we'll give you plenty of notice before we break up with
-            you.
-          </p>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 class="section-title">Feedback and Suggestions</h2>
-        <div class="section-content">
-          <p>
-            We love hearing from our users! If you have any feedback or suggestions for how we can improve our
-            service, we'd be happy to hear it. Just don't suggest that we stop encouraging people to read. That's
-            like asking a fish to stop swimming - it just doesn't make sense.
-          </p>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 class="section-title">Age Restriction</h2>
-        <div class="section-content">
-          <p>
-            Our service is intended for users who are at least 13 years old. If you're under 13, please ask your
-            parent or legal guardian to submit content on your behalf. We love young readers, but we want to make
-            sure everyone is safe and compliant with the Children's Online Privacy Protection Act (COPPA).
-          </p>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 class="section-title">Third-Party Links</h2>
-        <div class="section-content">
-          <p>
-            We may include links to third-party websites or services on our site for your convenience or
-            reference. However, we can't guarantee the safety or accuracy of these links, and we're not
-            responsible for any content or actions on those third-party sites. As always, use your best judgement
-            when clicking on links and be wary of any fishy business.
-          </p>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 class="section-title">Contact Us</h2>
-        <div class="section-content">
-          <p>
-            If you have any questions or concerns regarding these terms of service, please contact us at
-            intellireading at hugobatista.com. We'll do our best to respond to your inquiry within 48 hours
-            (although we may need to take a break to read a book).
-          </p>
-        </div>
+        </section>
       </div>
     </div>
-  </main>
+  </div>
 </template>
 
+<script setup>
+import { useHead } from '@unhead/vue'
+import { pageHead } from '../seo'
+
+useHead(
+  pageHead({
+    title: 'Terms of Service | Intellireading',
+    description:
+      'Terms of Service for Intellireading, including local EPUB processing, privacy, third-party services and user responsibilities.',
+    path: '/terms',
+  }),
+)
+</script>
+
 <style scoped>
-.main {
-  padding: 4rem 0;
+.terms-page {
+  padding: 64px 0 84px;
 }
 
 .page-title {
-  font-size: 3rem;
-  font-weight: 900;
-  line-height: 1.1;
-  margin-bottom: 2rem;
-  color: var(--gray-900);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 12px;
 }
 
-.section {
-  margin-bottom: 3rem;
+.page-intro {
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
 }
 
-.section-title {
-  font-size: 1.5rem;
+.terms-content {
+  max-width: 760px;
+}
+
+.terms-section {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+.terms-section h2 {
+  font-size: 1.28rem;
   font-weight: 700;
-  color: var(--gray-900);
-  margin-bottom: 1rem;
+  color: var(--text);
+  margin-bottom: 10px;
 }
 
-.section-content {
-  color: var(--gray-600);
-  font-size: 1.125rem;
-  line-height: 1.8;
+.terms-section p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  margin-bottom: 10px;
 }
 
-.section-content p {
-  margin-bottom: 1rem;
+.terms-section p:last-child {
+  margin-bottom: 0;
+}
+
+.terms-section strong {
+  color: var(--text);
+  font-weight: 650;
 }
 
 @media (max-width: 768px) {
-  .page-title {
-    font-size: 2rem;
+  .terms-page {
+    padding: 40px 0 60px;
+  }
+
+  .terms-section {
+    padding: 20px 0;
   }
 }
 </style>

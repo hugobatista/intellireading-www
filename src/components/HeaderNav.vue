@@ -1,49 +1,81 @@
 <template>
-  <header class="header">
-    <nav class="nav container">
-      <RouterLink to="/" class="logo-link">
-        <img src="/img/intellireading.png" alt="Intellireading - Speed Reading & Reading Enhancement for Dyslexia & ADHD" class="logo" />
+  <header class="site-header" ref="headerRef">
+    <div class="container nav">
+      <RouterLink to="/" class="logo-link" aria-label="Intellireading home">
+        <img src="/img/intellireading.png" alt="Intellireading" width="685" height="138" />
       </RouterLink>
-      <ul class="nav-links" :class="{ active: mobileMenuOpen }">
-        <li>
-          <RouterLink to="/#features" class="nav-link">Features</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/#demo" class="nav-link">Demo</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/#how-it-works" class="nav-link">How It Works</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/#faq" class="nav-link">FAQ</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/terms" class="nav-link">Terms</RouterLink>
-        </li>
-      </ul>
-      <div class="nav-controls">
-        <RouterLink to="/#upload" class="nav-cta">Use it Free</RouterLink>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" @click="toggleTheme">
-          <svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fill-rule="evenodd"
-              d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-              clip-rule="evenodd"
-            ></path>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" :class="{ open: mobileMenuOpen }" id="primary-nav">
+          <li>
+            <RouterLink to="/#why" @click="closeMobileMenu">Why Intellireading</RouterLink>
+          </li>
+          <li>
+            <RouterLink to="/#calibre" @click="closeMobileMenu">Calibre plugins</RouterLink>
+          </li>
+          <li>
+            <RouterLink to="/#faq" @click="closeMobileMenu">FAQ</RouterLink>
+          </li>
+          <li class="mobile-cta-item">
+            <RouterLink to="/#upload" class="btn btn-primary btn-block" @click="closeMobileMenu">
+              Process an EPUB
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <RouterLink to="/#upload" class="btn btn-primary nav-cta">Process an EPUB</RouterLink>
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+          :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+          @click="toggleTheme"
+        >
+          <svg
+            class="moon-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="moon-icon" fill="currentColor" viewBox="0 0 20 20">
+          <svg
+            class="sun-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
             <path
-              d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
             ></path>
           </svg>
         </button>
-        <button class="mobile-menu-toggle" type="button" @click="toggleMobileMenu">
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          ref="menuButtonRef"
+          :aria-label="mobileMenuOpen ? 'Close menu' : 'Open menu'"
+          :aria-expanded="mobileMenuOpen"
+          aria-controls="primary-nav"
+          @click="toggleMobileMenu"
+        >
           <span></span>
           <span></span>
           <span></span>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 </template>
 
@@ -52,49 +84,84 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const mobileMenuOpen = ref(false)
+const isDark = ref(false)
+const headerRef = ref(null)
+const menuButtonRef = ref(null)
+let mediaQuery = null
+let mediaListener = null
+
+function getSavedTheme() {
+  try {
+    return localStorage.getItem('theme')
+  } catch (error) {
+    return null
+  }
+}
+
+function setSavedTheme(theme) {
+  try {
+    localStorage.setItem('theme', theme)
+  } catch (error) {
+    // Ignore storage errors in restricted browsing modes.
+  }
+}
 
 function toggleMobileMenu() {
   mobileMenuOpen.value = !mobileMenuOpen.value
 }
 
+function closeMobileMenu() {
+  mobileMenuOpen.value = false
+}
+
+function syncThemeFromDom() {
+  isDark.value = document.documentElement.getAttribute('data-theme') === 'dark'
+}
+
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme)
-  localStorage.setItem('theme', theme)
+  setSavedTheme(theme)
+  isDark.value = theme === 'dark'
 }
 
 function toggleTheme() {
-  const currentTheme = document.documentElement.getAttribute('data-theme')
-  setTheme(currentTheme === 'dark' ? 'light' : 'dark')
+  setTheme(isDark.value ? 'light' : 'dark')
 }
 
-function applyInitialTheme() {
-  const savedTheme = localStorage.getItem('theme')
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme)
-  } else if (systemDark) {
-    document.documentElement.setAttribute('data-theme', 'dark')
+function onDocumentKeydown(event) {
+  if (event.key === 'Escape' && mobileMenuOpen.value) {
+    closeMobileMenu()
+    menuButtonRef.value?.focus()
   }
 }
 
-let mediaListener = null
+function onDocumentClick(event) {
+  if (mobileMenuOpen.value && headerRef.value && !headerRef.value.contains(event.target)) {
+    closeMobileMenu()
+  }
+}
 
 onMounted(() => {
-  applyInitialTheme()
-  const matcher = window.matchMedia('(prefers-color-scheme: dark)')
+  syncThemeFromDom()
+
+  mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
   mediaListener = (event) => {
-    if (!localStorage.getItem('theme')) {
-      document.documentElement.setAttribute('data-theme', event.matches ? 'dark' : 'light')
+    if (!getSavedTheme()) {
+      const theme = event.matches ? 'dark' : 'light'
+      document.documentElement.setAttribute('data-theme', theme)
+      isDark.value = theme === 'dark'
     }
   }
-  matcher.addEventListener('change', mediaListener)
+  mediaQuery.addEventListener('change', mediaListener)
+  document.addEventListener('keydown', onDocumentKeydown)
+  document.addEventListener('click', onDocumentClick)
 })
 
 onBeforeUnmount(() => {
-  const matcher = window.matchMedia('(prefers-color-scheme: dark)')
-  if (mediaListener) {
-    matcher.removeEventListener('change', mediaListener)
+  if (mediaQuery && mediaListener) {
+    mediaQuery.removeEventListener('change', mediaListener)
   }
+  document.removeEventListener('keydown', onDocumentKeydown)
+  document.removeEventListener('click', onDocumentClick)
 })
 </script>

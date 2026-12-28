@@ -50,4 +50,4 @@ jobs:
           apiToken: ${{ secrets.CLOUFLARE_EDIT_PAGES_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=www-intellireading --branch=main
-          wranglerVersion: '3'
+          wranglerVersion: '4'
